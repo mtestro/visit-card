@@ -5,88 +5,291 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ profile.name }} — Сайт-визитка</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f0f2f5;
-            color: #333;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+            color: #1e293b;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             margin: 0;
+            padding: 20px;
         }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         .card {
             background: #ffffff;
-            padding: 40px;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-            max-width: 480px;
-            width: 90%;
+            padding: 40px 36px;
+            border-radius: 22px;
+            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
+            border: 1px solid #e2e8f0;
+            max-width: 460px;
+            width: 100%;
             text-align: center;
+            animation: fadeUp 0.6s ease-out;
         }
+
+        .avatar {
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #334155, #475569);
+            color: #f8fafc;
+            font-size: 32px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 18px rgba(51, 65, 85, 0.18);
+            user-select: none;
+        }
+
         h1 {
             margin: 0 0 8px;
-            font-size: 28px;
-            color: #1a1a1a;
+            font-size: 26px;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.4px;
         }
+
         .role {
-            color: #0066cc;
-            font-weight: 600;
-            font-size: 16px;
-            margin-bottom: 20px;
+            display: inline-block;
+            color: #475569;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 99px;
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 18px;
         }
+
         .about {
-            line-height: 1.6;
-            color: #555;
-            margin-bottom: 24px;
+            line-height: 1.65;
+            color: #475569;
+            font-size: 15px;
+            margin: 0 0 24px;
         }
+
+        .section-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #94a3b8;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
         .skills {
-            display: flex;
-            flex-wrap: wrap;
+            display: grid;
+            grid-template-columns: repeat(3, 84px);
             justify-content: center;
-            gap: 8px;
+            gap: 10px;
             margin-bottom: 28px;
         }
-        .skill-tag {
-            background: #e8f0fe;
-            color: #1967d2;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 500;
+
+        .skill-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 70px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            transition: all 0.2s ease;
+            cursor: default;
         }
-        .links a {
-            display: inline-block;
-            margin: 6px;
-            padding: 10px 20px;
-            background-color: #24292e;
-            color: #ffffff;
+
+        .skill-item svg {
+            width: 26px;
+            height: 26px;
+            margin-bottom: 6px;
+        }
+
+        .skill-item span {
+            font-size: 11px;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .skill-item:hover {
+            background: #ffffff;
+            border-color: #cbd5e1;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
+        }
+
+        .projects {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 28px;
+            text-align: left;
+        }
+
+        .project-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
             text-decoration: none;
-            border-radius: 8px;
-            font-size: 14px;
-            transition: background 0.2s;
+            transition: all 0.2s ease;
         }
-        .links a:hover {
-            background-color: #0066cc;
+
+        .project-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .project-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .project-desc {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .project-arrow {
+            color: #94a3b8;
+            font-size: 16px;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .project-card:hover {
+            background: #ffffff;
+            border-color: #cbd5e1;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+
+        .project-card:hover .project-arrow {
+            color: #3b6998;
+            transform: translateX(3px);
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-tg {
+            background-color: #3b6998;
+            color: #ffffff;
+        }
+
+        .btn-tg:hover {
+            background-color: #2f557c;
+            transform: translateY(-1px);
+        }
+
+        .btn-gh {
+            background-color: #334155;
+            color: #ffffff;
+        }
+
+        .btn-gh:hover {
+            background-color: #1e293b;
+            transform: translateY(-1px);
+        }
+
+        .btn-mail {
+            background-color: #f8fafc;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-mail:hover {
+            background-color: #f1f5f9;
+            border-color: #94a3b8;
+            transform: translateY(-1px);
         }
     </style>
 </head>
 <body>
     <div class="card">
+        <div class="avatar">{{ profile.name[0] }}</div>
         <h1>{{ profile.name }}</h1>
         <div class="role">{{ profile.role }}</div>
         <p class="about">{{ profile.about }}</p>
 
+        <div class="section-title">Навыки и стек</div>
         <div class="skills">
             {% for skill in profile.skills %}
-                <span class="skill-tag">{{ skill }}</span>
+                <div class="skill-item" title="{{ skill }}">
+                    {% set s = skill.lower() %}
+                    {% if 'python' in s %}
+                        <svg viewBox="0 0 128 128"><path fill="#3776AB" d="M63.4 10c-26.9 0-25.2 11.7-25.2 11.7v12.1h25.7v3.6H28S10 35.4 10 63.8s15.7 27.4 15.7 27.4h9.4V78s-.5-15.7 15.4-15.7h25.4s14.3.2 14.3-13.8V24.1S92.4 10 63.4 10zm-14.2 8.2c2.6 0 4.7 2.1 4.7 4.7s-2.1 4.7-4.7 4.7-4.7-2.1-4.7-4.7 2.1-4.7 4.7-4.7z"/><path fill="#FFD43B" d="M64.6 118c26.9 0 25.2-11.7 25.2-11.7V94.2H64.1v-3.6H100s18 2 18-26.4-15.7-27.4-15.7-27.4h-9.4V50s.5 15.7-15.4 15.7H52.1s-14.3-.2-14.3 13.8v24.4S35.6 118 64.6 118zm14.2-8.2c-2.6 0-4.7-2.1-4.7-4.7s2.1-4.7 4.7-4.7 4.7 2.1 4.7 4.7-2.1 4.7-4.7 4.7z"/></svg>
+                    {% elif 'flask' in s %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 8.5V3"/><path d="M7.5 14h9"/></svg>
+                    {% elif 'html' in s %}
+                        <svg viewBox="0 0 128 128"><path fill="#E44D26" d="M19 114L9 14h110l-10 100-45 12-45-12z"/><path fill="#F16529" d="M64 117l36-10 8-85H64v95z"/><path fill="#EBEBEB" d="M64 59H45l-1-13h20V34H31l3 37h30V59zm0 32l-16-4-1-11H35l2 21 27 7V91z"/><path fill="#FFF" d="M64 59v12h17l-2 16-15 4v13l27-7 4-38H64zm0-25v12h31l1-12H64z"/></svg>
+                    {% elif 'css' in s %}
+                        <svg viewBox="0 0 128 128"><path fill="#1572B6" d="M19 114L9 14h110l-10 100-45 12-45-12z"/><path fill="#33A9DC" d="M64 117l36-10 8-85H64v95z"/><path fill="#FFF" d="M64 59h18l1-13H64V34h33l-4 38-29 8V67l15-4 1-11H64v7z"/><path fill="#EBEBEB" d="M64 91l-16-4-1-11H35l2 21 27 7V91zm0-32H45l-1-13h20V34H31l2 25h31z"/></svg>
+                    {% elif 'sql' in s %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+                    {% elif 'git' in s %}
+                        <svg viewBox="0 0 128 128"><path fill="#F05032" d="M124.7 58.3L69.7 3.3c-3.2-3.2-8.3-3.2-11.5 0L46.8 14.7l14.5 14.5c3.4-1.1 7.2-.4 9.9 2.3 2.7 2.7 3.4 6.6 2.3 10l14 14c3.4-1.2 7.3-.4 10 2.3 3.8 3.8 3.8 9.9 0 13.7-3.8 3.8-9.9 3.8-13.7 0-2.8-2.8-3.5-7-2.1-10.5L68.6 48v34.3c.9.5 1.8 1.1 2.6 1.8 3.8 3.8 3.8 9.9 0 13.7-3.8 3.8-9.9 3.8-13.7 0-3.8-3.8-3.8-9.9 0-13.7.9-.9 2-1.6 3.2-2.1V47.3c-1.2-.5-2.2-1.2-3.2-2.1-2.8-2.8-3.5-7.1-2.1-10.6L41.1 20.3 3.3 58.1c-3.2 3.2-3.2 8.3 0 11.5l55 55c3.2 3.2 8.3 3.2 11.5 0l54.9-54.8c3.2-3.2 3.2-8.3 0-11.5z"/></svg>
+                    {% else %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    {% endif %}
+                    <span translate="no">{{ skill }}</span>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="section-title">Мои проекты</div>
+        <div class="projects">
+            {% for project in profile.projects %}
+                <a href="{{ project.url }}" target="_blank" class="project-card">
+                    <div class="project-info">
+                        <span class="project-title">{{ project.title }}</span>
+                        <span class="project-desc">{{ project.desc }}</span>
+                    </div>
+                    <span class="project-arrow">&#8599;</span>
+                </a>
             {% endfor %}
         </div>
 
         <div class="links">
-            <a href="{{ profile.telegram }}" target="_blank">Telegram</a>
-            <a href="{{ profile.github }}" target="_blank">GitHub</a>
-            <a href="mailto:{{ profile.email }}">Написать на почту</a>
+            <a href="{{ profile.telegram }}" target="_blank" class="btn-tg">Написать в Telegram</a>
+            <a href="{{ profile.github }}" target="_blank" class="btn-gh">Профиль на GitHub</a>
+            <a href="mailto:{{ profile.email }}" class="btn-mail">Отправить письмо</a>
         </div>
     </div>
 </body>
